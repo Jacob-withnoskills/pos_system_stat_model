@@ -1,0 +1,8 @@
+{
+  "last_trained": "2026-01-12T03:44:38.522228",
+  "total_rows": 48414,
+  "items": 2332,
+  "stat_mape": 241.1,
+  "hybrid_mape": 199.31,
+  "use_ml": true
+}

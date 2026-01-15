@@ -1,0 +1,260 @@
+{
+  "BEER BUDWISER PREMIUN 500ML": {
+    "avg_daily": 7.33,
+    "trend": -2.0,
+    "seasonality": {
+      "1": 2.18,
+      "3": 0.27,
+      "4": 0.55,
+      "12": 1.0
+    }
+  },
+  "BEER KINGFISHER PREMIUN 650ML": {
+    "avg_daily": 8.0,
+    "trend": 0.0,
+    "seasonality": {
+      "1": 1.0,
+      "12": 1.0
+    }
+  },
+  "BEER KINGFISHER STRON 650ML": {
+    "avg_daily": 6.5,
+    "trend": 1.25,
+    "seasonality": {
+      "3": 0.62,
+      "4": 1.38,
+      "12": 1.0
+    }
+  },
+  "BRANDY VICTORIO FRESH GRAPE 750 ML": {
+    "avg_daily": 3.0,
+    "trend": 0.667,
+    "seasonality": {
+      "1": 0.33,
+      "3": 1.0,
+      "4": 1.67,
+      "12": 1.0
+    }
+  },
+  "BREEZER CANBERRY 275 ML": {
+    "avg_daily": 8.0,
+    "trend": 0.0,
+    "seasonality": {
+      "1": 1.0,
+      "4": 1.0,
+      "12": 1.0
+    }
+  },
+  "BREEZWE JAMAICAN PASSION 275ML": {
+    "avg_daily": 8.0,
+    "trend": 0.0,
+    "seasonality": {
+      "1": 1.0,
+      "12": 1.0
+    }
+  },
+  "BUDWEISER MAGNUM CANE BEER 500ML": {
+    "avg_daily": 10.33,
+    "trend": -0.5,
+    "seasonality": {
+      "1": 0.77,
+      "3": 1.74,
+      "4": 0.48,
+      "12": 1.0
+    }
+  },
+  "DEWARS WHITE LABEL S/W": {
+    "avg_daily": 2.5,
+    "trend": 0.25,
+    "seasonality": {
+      "3": 0.8,
+      "4": 1.2,
+      "12": 1.0
+    }
+  },
+  "GOLFER SHOT 18 HOLE": {
+    "avg_daily": 3.67,
+    "trend": 0.167,
+    "seasonality": {
+      "1": 0.27,
+      "3": 2.18,
+      "4": 0.55,
+      "12": 1.0
+    }
+  },
+  "INDRI SINGEL MALT WHY 750ML": {
+    "avg_daily": 1.0,
+    "trend": 0.0,
+    "seasonality": {
+      "3": 1.0,
+      "12": 1.0
+    }
+  },
+  "RUM BACADI LIMON": {
+    "avg_daily": 32.67,
+    "trend": 1.0,
+    "seasonality": {
+      "1": 0.77,
+      "3": 1.29,
+      "4": 0.95,
+      "12": 1.0
+    }
+  },
+  "RUM BACARDI CATRA BLACCA 750 ML": {
+    "avg_daily": 16.33,
+    "trend": -2.167,
+    "seasonality": {
+      "1": 1.22,
+      "3": 1.35,
+      "4": 0.43,
+      "12": 1.0
+    }
+  },
+  "RUM OLD MONK 7 YEARS OLD": {
+    "avg_daily": 11.0,
+    "trend": -1.5,
+    "seasonality": {
+      "1": 1.27,
+      "3": 1.27,
+      "4": 0.45,
+      "12": 1.0
+    }
+  },
+  "RUM OLD SMUGLER XXX 750ML": {
+    "avg_daily": 5.0,
+    "trend": 0.0,
+    "seasonality": {
+      "4": 1.0,
+      "12": 1.0
+    }
+  },
+  "S/ WHY BALLENTINE FINEST 750ML": {
+    "avg_daily": 2.0,
+    "trend": 0.0,
+    "seasonality": {
+      "1": 1.0,
+      "12": 1.0
+    }
+  },
+  "S/W PAUL JOHN S/M BRILLANCE": {
+    "avg_daily": 1.0,
+    "trend": 0.0,
+    "seasonality": {
+      "1": 1.0,
+      "12": 1.0
+    }
+  },
+  "S/W RAMPUR INDIAN SINGEL MALT": {
+    "avg_daily": 3.0,
+    "trend": 0.0,
+    "seasonality": {
+      "4": 1.0,
+      "12": 1.0
+    }
+  },
+  "S/WHY BLACK DOG CENTENARY 750ML": {
+    "avg_daily": 1.0,
+    "trend": 0.0,
+    "seasonality": {
+      "4": 1.0,
+      "12": 1.0
+    }
+  },
+  "VODKA SMIRNOFF PLAIN 750 ML": {
+    "avg_daily": 2.0,
+    "trend": 0.0,
+    "seasonality": {
+      "4": 1.0,
+      "12": 1.0
+    }
+  },
+  "VODKA SMIRONOFF APPLE 750ML": {
+    "avg_daily": 2.67,
+    "trend": -0.167,
+    "seasonality": {
+      "1": 0.75,
+      "3": 1.88,
+      "4": 0.38,
+      "12": 1.0
+    }
+  },
+  "VODKA SMIRONOFF ORANGE": {
+    "avg_daily": 4.67,
+    "trend": 0.0,
+    "seasonality": {
+      "1": 0.43,
+      "3": 2.14,
+      "4": 0.43,
+      "12": 1.0
+    }
+  },
+  "WHISKY  8  PM 750 ML": {
+    "avg_daily": 3.67,
+    "trend": 0.333,
+    "seasonality": {
+      "1": 0.27,
+      "3": 1.91,
+      "4": 0.82,
+      "12": 1.0
+    }
+  },
+  "WHISKY BLENDER PRIDE R/PRIMIUM": {
+    "avg_daily": 1.0,
+    "trend": 0.0,
+    "seasonality": {
+      "4": 1.0,
+      "12": 1.0
+    }
+  },
+  "WHISKY ROYAL STAG BLENDED": {
+    "avg_daily": 4.0,
+    "trend": 0.167,
+    "seasonality": {
+      "1": 0.75,
+      "3": 1.25,
+      "4": 1.0,
+      "12": 1.0
+    }
+  },
+  "WHISKY TEACHER HIGHLAND 750m": {
+    "avg_daily": 1.0,
+    "trend": 0.0,
+    "seasonality": {
+      "4": 1.0,
+      "12": 1.0
+    }
+  },
+  "WHY AFTER DARK 750ML": {
+    "avg_daily": 32.5,
+    "trend": -11.25,
+    "seasonality": {
+      "1": 1.69,
+      "3": 0.31,
+      "12": 1.0
+    }
+  },
+  "WHY ROYAL CHALLENGE 750 ML": {
+    "avg_daily": 1.0,
+    "trend": 0.0,
+    "seasonality": {
+      "1": 1.0,
+      "12": 1.0
+    }
+  },
+  "WHY SIGNATURE 750ML": {
+    "avg_daily": 3.0,
+    "trend": 0.0,
+    "seasonality": {
+      "3": 1.0,
+      "12": 1.0
+    }
+  },
+  "WHY THE ROCK FORD 750ML": {
+    "avg_daily": 9.0,
+    "trend": 0.0,
+    "seasonality": {
+      "3": 1.0,
+      "12": 1.0
+    }
+  }
+}

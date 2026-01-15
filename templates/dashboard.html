@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Sales Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Daily Sales Dashboard</h1>
+
+            <div class="upload-box">
+                <input type="file" id="files" multiple>
+                <button onclick="uploadFiles()">Upload Sales Files</button>
+            </div>
+        </div>
+
+        <!-- 🔹 TABS -->
+        <div class="tabs">
+            <button id="tab-grocery" class="tab active" onclick="switchTab('grocery')">
+                🛒 Grocery
+            </button>
+            <button id="tab-liquor" class="tab" onclick="switchTab('liquor')">
+                🍷 Liquor
+            </button>
+        </div>
+
+        <!-- ===============================
+         GROCERY TAB
+    =============================== -->
+        <div id="groceryTab" class="tab-content active">
+
+            <!-- KPI ROW -->
+            <div class="grid kpi-grid">
+                <div class="card donut-card">
+                    <canvas id="netQtyChart"></canvas>
+                    <div class="kpi-text">
+                        <p>Total Net Quantity</p>
+                        <h2 id="totalQty">0</h2>
+                    </div>
+                </div>
+
+                <div class="card kpi-card">
+                    <p>Total Revenue</p>
+                    <h2 id="revenue">₹0</h2>
+                    <p>Total Profit</p>
+                    <h2 id="profit">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Top 10 Fast-Moving Items</h3>
+                    <canvas id="fastMovingChart"></canvas>
+                </div>
+            </div>
+
+            <!-- SECOND ROW -->
+            <div class="grid bottom-grid">
+                <div class="card">
+                    <h3>Top Profitable Items</h3>
+                    <canvas id="profitChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <h3>Movement Breakdown</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- FORECAST -->
+            <div class="card">
+                <h3>📈 30-Day Demand Forecast</h3>
+                <canvas id="forecastChart"></canvas>
+            </div>
+
+            <!-- PURCHASE TABLE -->
+            <div class="card">
+                <h3>📥 Purchase Recommendation</h3>
+
+                <div class="purchase-table-wrapper">
+                    <table id="purchaseTable">
+                        <thead>
+                            <tr>
+                                <!-- ⚠️ DO NOT ADD CATEGORY HERE
+                                 JS will inject Category column ONLY for Grocery -->
+                                <th>Item</th>
+                                <th>Movement</th>
+                                <th>Daily Forecast</th>
+                                <th>Target Days</th>
+                                <th>Current Stock</th>
+                                <th>Target Qty</th>
+                                <th>Demand Qty</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- DATA ANALYSED -->
+                <div class="analysis-info">
+                    <h4>📊 Data Analysed</h4>
+                    <ul>
+                        <li><strong>Days:</strong> <span id="daysAnalysed">–</span></li>
+                        <li><strong>Files Uploaded:</strong> <span id="filesUploaded">–</span></li>
+                        <li><strong>Records Processed:</strong> <span id="recordsAnalysed">–</span></li>
+                        <li><strong>Scope:</strong> <span id="dataScope">–</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="card actions">
+                <h3>📌 System Recommendations</h3>
+                <ul>
+                    <li id="immediate"></li>
+                    <li id="promote"></li>
+                    <li id="reduce"></li>
+                    <li id="forecast"></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ===============================
+         LIQUOR TAB
+    =============================== -->
+        <div id="liquorTab" class="tab-content">
+            <div class="card">
+                <p style="opacity:0.7">
+                    Upload a liquor file to view analytics here 🍷
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+
+</html>
