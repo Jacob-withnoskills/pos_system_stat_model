@@ -1,16 +1,19 @@
+# Build artifacts
+dist/
+build/
+
+# Executables & installers
+*.exe
+*.pkg
+*.msi
+
 # Python
 __pycache__/
 *.pyc
-
-# Build artifacts
-build/
-dist/
-*.spec
-
-# Virtual env
 venv/
 .env
 
-# OS
-.DS_Store
-Thumbs.db
+# ML models
+*.pkl
+*.h5
+*.joblib
