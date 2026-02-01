@@ -10,74 +10,143 @@ body {
 
 .container {
     padding: 20px;
+    max-width: 1500px;
+    margin: auto;
 }
 
 /* ================================
    HEADER
 ================================ */
+/* ================================
+   HEADER – FINAL POLISHED DESIGN
+================================ */
+
+/* ================================
+   HEADER LAYOUT FIX
+================================ */
+
 .header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 20px;
+    background: linear-gradient(180deg, rgba(0, 40, 60, .85), rgba(0, 20, 30, .9));
+    border-radius: 16px;
+    :root {
+            --header-btn-width: 180px;
+        }
 }
 
-.upload-box input {
-    margin-right: 10px;
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #9fffd0;
 }
 
-button {
-    background: linear-gradient(135deg, #00e676, #00c853);
-    border: none;
-    padding: 10px 18px;
-    color: #000;
-    font-weight: bold;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-/* ================================
-   🔥 TABS (GROCERY / LIQUOR)
-================================ */
-.tabs {
+/* RIGHT SIDE GROUP */
+.header-actions {
     display: flex;
+    align-items: center;
     gap: 12px;
-    margin: 25px 0 10px;
+    flex-wrap: wrap;
 }
 
-.tab-btn {
-    background: linear-gradient(145deg, #0c2b3c, #061e2a);
-    border: 1px solid rgba(0, 255, 150, 0.25);
-    color: #9fbcd1;
-    padding: 10px 22px;
-    border-radius: 30px;
-    cursor: pointer;
+/* FILE UPLOAD */
+.file-upload {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* BUTTON BASE (ALL SAME SIZE) */
+/* ================================
+   UNIFIED HEADER BUTTON SIZE
+================================ */
+
+.file-btn,
+.action-btn {
+    width: var(--header-btn-width);
+    height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 14px;
+    border-radius: 10px;
+
+    font-size: 14px;
     font-weight: 600;
-    transition: all 0.25s ease;
+    border: none;
+    cursor: pointer;
+
+    gap: 8px;
+    white-space: nowrap;
 }
 
-.tab-btn:hover {
-    color: #00e676;
-    border-color: #00e676;
+/* FILE BUTTON */
+.file-btn.blue {
+    background: linear-gradient(135deg, #1e88e5, #42a5f5);
+    color: #fff;
 }
 
-.tab-btn.active {
+/* ACTION BUTTONS */
+.action-btn.green {
     background: linear-gradient(135deg, #00e676, #00c853);
-    color: #001b10;
-    border-color: transparent;
-    box-shadow: 0 0 15px rgba(0, 255, 150, 0.4);
+    color: #002b1f;
 }
 
-/* Tab panels */
-.tab-panel {
-    display: none;
+.action-btn.excel {
+    background: linear-gradient(135deg, #43a047, #66bb6a);
+    color: #fff;
 }
 
-.tab-panel.active {
-    display: block;
+.action-btn.pdf {
+    background: linear-gradient(135deg, #2979ff, #448aff);
+    color: #fff;
+}
+
+
+
+/* FILE NAME */
+.file-upload {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-name {
+    max-width: 140px;
+    font-size: 12px;
+    color: #b7d9e8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* HOVER */
+.file-btn:hover,
+.action-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+/* MOBILE */
+@media (max-width: 1100px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
 }
 
 /* ================================
-   GRID / CARDS
+   GRID SYSTEM
 ================================ */
 .grid {
     display: grid;
@@ -85,23 +154,162 @@ button {
     margin-top: 20px;
 }
 
+/* ================================
+   KPI GRID (FIXED – 4 IN ONE ROW)
+================================ */
 .kpi-grid {
-    grid-template-columns: 1fr 1fr 2fr;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
 }
 
-.bottom-grid {
-    grid-template-columns: 2fr 1fr;
+.kpi-grid .card {
+    min-height: 130px;
+    padding: 16px 18px;
 }
 
+/* ================================
+   BASE CARD STYLE
+================================ */
 .card {
     background: linear-gradient(145deg, #0c2b3c, #061e2a);
-    padding: 20px;
+    padding: 18px;
     border-radius: 15px;
     box-shadow: 0 0 20px rgba(0, 255, 150, 0.08);
 }
 
+.card h3 {
+    margin: 0 0 10px;
+    color: #9fffd0;
+    font-size: 16px;
+}
+
+/* ================================
+   KPI TEXT
+================================ */
+.card h2 {
+    font-size: 28px;
+    margin: 6px 0 4px;
+    font-weight: 700;
+}
+
+.card p {
+    margin: 4px 0;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
 .kpi-card h2 {
     color: #00e676;
+}
+
+.kpi-card.warning {
+    border-left: 4px solid #ffa726;
+}
+
+.kpi-card.warning h2 {
+    color: #ffa726;
+}
+
+.kpi-card.danger {
+    border-left: 4px solid #ef5350;
+}
+
+.kpi-card.danger h2 {
+    color: #ef5350;
+}
+.upload-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.file-upload {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-btn {
+    background: #1e88e5;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.file-btn:hover {
+    background: #1565c0;
+}
+
+.file-name {
+    font-size: 13px;
+    color: #aaa;
+    max-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.upload-btn {
+    background: #00e676;
+    color: #000;
+    padding: 9px 18px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.upload-btn:hover {
+    background: #00c853;
+}
+
+/* ================================
+   BOTTOM GRID (BALANCED)
+================================ */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.bottom-grid .card {
+    min-height: 360px;
+}
+
+/* ================================
+   DONUT CARD
+================================ */
+.donut-card {
+    min-height: 300px;
+}
+
+.donut-card canvas {
+    max-height: 220px !important;
+}
+
+/* ================================
+   FAST MOVING CARD (WIDE)
+================================ */
+.card.fast-moving {
+   
+    grid-column: span 2;
+    padding: 16px 18px;
+}
+
+.fast-moving canvas {
+    max-height: 280px !important;
+}
+
+/* ================================
+   CHART CANVAS FIX
+================================ */
+canvas {
+    width: 100% !important;
+    max-height: 320px;
 }
 
 /* ================================
@@ -113,70 +321,295 @@ button {
 }
 
 .actions li {
-    font-size: 18px;
-    margin: 10px 0;
+    font-size: 15px;
+    margin: 6px 0;
 }
 
+
+/* ===============================
+   FORECAST & RISK TABLE
+================================ */
+
+#forecastTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+    background: rgba(0, 20, 30, 0.55);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ===============================
+   HEADER
+================================ */
+
+#forecastTable thead {
+    background: linear-gradient(90deg,
+            rgba(0, 230, 118, 0.25),
+            rgba(66, 165, 245, 0.25));
+}
+
+#forecastTable thead th {
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #c8fff0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+}
+
+/* ===============================
+   BODY ROWS
+================================ */
+
+#forecastTable tbody tr {
+    transition: background 0.2s ease;
+}
+
+#forecastTable tbody tr:hover {
+    background: rgba(0, 230, 118, 0.08);
+}
+
+#forecastTable td {
+    padding: 10px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: #e0f2f1;
+    white-space: nowrap;
+}
+
+/* ===============================
+   S.NO COLUMN
+================================ */
+
+#forecastTable td:nth-child(1),
+#forecastTable th:nth-child(1) {
+    text-align: center;
+    width: 60px;
+    color: #9fffd0;
+    font-weight: 600;
+}
+
+/* ===============================
+   CATEGORY COLUMN
+================================ */
+
+#forecastTable td.category {
+    font-weight: 600;
+    color: #7fdcff;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+/* ===============================
+   NUMERIC ALIGNMENT
+================================ */
+
+#forecastTable td:nth-child(4),
+#forecastTable td:nth-child(5),
+#forecastTable td:nth-child(6) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ===============================
+   RISK BADGES (FIXED)
+================================ */
+
+#forecastTable td.risk {
+    text-align: center;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 6px 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+}
+
+/* HIGH */
+#forecastTable td.risk.high {
+    color: #ff5252;
+    background: rgba(255, 82, 82, 0.18);
+}
+
+/* MEDIUM */
+#forecastTable td.risk.medium {
+    color: #ffa726;
+    background: rgba(255, 167, 38, 0.18);
+}
+
+/* LOW */
+#forecastTable td.risk.low {
+    color: #00e676;
+    background: rgba(0, 230, 118, 0.18);
+}
+
+/* ===============================
+   CATEGORY HEADER ROW (LIKE DEMAND TABLE)
+================================ */
+
+#forecastTable tr.category-row td {
+    background: rgba(0, 255, 150, 0.08);
+    color: #9fffd0;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px;
+}
+
+/* ===============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+    #forecastTable {
+        font-size: 13px;
+    }
+
+    #forecastTable thead {
+        display: none;
+    }
+
+    #forecastTable tbody tr {
+        display: block;
+        margin-bottom: 14px;
+        border-radius: 10px;
+        background: rgba(0, 20, 30, 0.7);
+        padding: 8px;
+    }
+
+    #forecastTable td {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 10px;
+        border: none;
+    }
+
+    #forecastTable td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #9fffd0;
+    }
+}
+/* ===============================
+   SALES TREND SECTION
+================================ */
+.sales-trend-card {
+    padding: 18px;
+}
+
+.sales-trend-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.muted {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.trend-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.trend-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e6f1ff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.trend-btn.active {
+    background: #4f46e5;
+}
+
+.sales-periods {
+    display: flex;
+    gap: 14px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.period-chip {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+}
+
+.period-chip .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.blue .dot {
+    background: #42a5f5;
+}
+
+.red .dot {
+    background: #ef5350;
+}
+
+.green .dot {
+    background: #00e676;
+}
+
+.sales-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.summary-card {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+}
 /* ================================
-   PURCHASE TABLE
+   PURCHASE TABLES (UNCHANGED)
 ================================ */
 .purchase-table-wrapper {
     margin-top: 20px;
     overflow-x: auto;
 }
 
-#purchaseTable {
+#groceryPurchaseTable,
+#liquorPurchaseTable {
     width: 100%;
     border-collapse: collapse;
-    font-size: 15px;
-    min-width: 1100px;
+    font-size: 14px;
+    min-width: 900px;
 }
 
-#purchaseTable thead th {
+#groceryPurchaseTable thead th,
+#liquorPurchaseTable thead th {
     position: sticky;
     top: 0;
     background: linear-gradient(145deg, #0e364a, #092432);
     color: #9fffd0;
     padding: 12px 10px;
-    text-align: left;
     font-weight: 600;
     border-bottom: 2px solid rgba(0, 255, 150, 0.25);
-    white-space: nowrap;
 }
 
-#purchaseTable tbody td {
+#groceryPurchaseTable tbody td,
+#liquorPurchaseTable tbody td {
     padding: 10px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     white-space: nowrap;
 }
 
-#purchaseTable tbody tr:hover {
-    background: rgba(0, 255, 150, 0.06);
-}
-
-/* Alignment helpers */
-#purchaseTable td:nth-child(3),
-#purchaseTable td:nth-child(4),
-#purchaseTable td:nth-child(5),
-#purchaseTable td:nth-child(6),
-#purchaseTable td:nth-child(7),
-#purchaseTable td:nth-child(8) {
-    text-align: right;
-}
-
-/* Demand Qty */
-#purchaseTable td:nth-child(7) {
-    font-weight: bold;
-    color: #ff5252;
-}
-
-/* Value */
-#purchaseTable td:nth-child(8) {
-    color: #00e676;
-    font-weight: 600;
-}
-
-/* Movement badges */
+/* ================================
+   MOVEMENT BADGES
+================================ */
 .movement-fast {
     color: #00e676;
     font-weight: 600;
@@ -191,46 +624,40 @@ button {
     color: #ff5252;
     font-weight: 600;
 }
-
 /* ================================
-   📊 DATA ANALYSED
+   CATEGORY HEADER ROW (CENTERED)
 ================================ */
-.data-analysed {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 15px;
-}
-
-.data-analysed .metric {
-    background: linear-gradient(145deg, #0a2534, #071c27);
-    border-radius: 12px;
-    padding: 14px 16px;
-    text-align: center;
-    box-shadow: inset 0 0 10px rgba(0, 255, 150, 0.05);
-}
-
-.data-analysed .metric p {
-    margin: 0;
-    font-size: 13px;
-    color: #9fbcd1;
+.category-row td {
+    text-align: center !important;
+    font-weight: 600;
+    color: #9fffd0;
+    background: linear-gradient(145deg, #0f3a3a, #0a2a2a);
+    padding: 10px 12px;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
 }
 
-.data-analysed .metric h4 {
-    margin-top: 8px;
-    font-size: 20px;
-    font-weight: 700;
-    color: #00e676;
+/* For demand prediction table specifically */
+#demandPredictionTable .category-row td {
+    text-align: center !important;
+}
+/* ================================
+   DEMAND SHEET
+================================ */
+.demand-sheet {
+    background: linear-gradient(145deg, #0c2b3c, #061e2a);
 }
 
-.data-scope {
-    margin-top: 12px;
-    font-size: 14px;
-    color: #b7d9e8;
-    text-align: center;
-    opacity: 0.9;
+#demandPredictionTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#demandPredictionTable th,
+#demandPredictionTable td {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 8px;
 }
 
 /* ================================
@@ -238,24 +665,25 @@ button {
 ================================ */
 @media (max-width: 1100px) {
     .kpi-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .bottom-grid {
         grid-template-columns: 1fr;
     }
-
-    .data-analysed {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media (max-width: 600px) {
-    .data-analysed {
+    .header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .kpi-grid {
         grid-template-columns: 1fr;
     }
 
-    .tabs {
-        flex-direction: column;
+    canvas {
+        max-height: 240px;
     }
 }

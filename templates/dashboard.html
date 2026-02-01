@@ -12,30 +12,121 @@
 <body>
     <div class="container">
 
-        <!-- HEADER -->
-        <div class="header">
-            <h1>Daily Sales Dashboard</h1>
+        <!-- ===============================
+         HEADER
+        =============================== -->
+<div class="header">
 
-            <div class="upload-box">
-                <input type="file" id="files" multiple>
-                <button onclick="uploadFiles()">Upload Sales Files</button>
-            </div>
+    <!-- LEFT : TITLE -->
+    <h1>Daily Sales Dashboard</h1>
+
+    <!-- RIGHT : CONTROLS -->
+    <div class="header-actions">
+
+        <!-- FILE SELECT -->
+        <div class="file-upload">
+            <input type="file" id="fileInput" multiple accept=".csv,.xls,.xlsx" hidden>
+            <label for="fileInput" class="file-btn blue">
+                📄 Select Files
+            </label>
+            <span id="fileNameFiles" class="file-name">No files selected</span>
         </div>
 
-        <!-- 🔹 TABS -->
-        <div class="tabs">
-            <button id="tab-grocery" class="tab active" onclick="switchTab('grocery')">
-                🛒 Grocery
-            </button>
-            <button id="tab-liquor" class="tab" onclick="switchTab('liquor')">
-                🍷 Liquor
-            </button>
+        <!-- FOLDER SELECT -->
+        <div class="file-upload">
+            <input type="file" id="folderInput" webkitdirectory directory hidden>
+            <label for="folderInput" class="file-btn blue">
+                📁 Upload Folder
+            </label>
+            <span id="fileNameFolder" class="file-name">No folder selected</span>
         </div>
+
+        <!-- UPLOAD -->
+        <button class="action-btn green" onclick="uploadSelected()">
+            ⬆ Upload Sales Data
+        </button>
+
+        <!-- EXPORTS -->
+    <button class="action-btn excel" onclick="exportExcel()">
+        📊 Export Excel
+    </button>
+    
+    <button class="action-btn pdf" onclick="exportPDF()">
+        📄 Generate PDF
+    </button>
+
+
+    </div>
+</div>
+
+
 
         <!-- ===============================
-         GROCERY TAB
-    =============================== -->
-        <div id="groceryTab" class="tab-content active">
+         🛒 GROCERY VIEW
+        =============================== -->
+
+        <div id="groceryView" style="display:none;">
+        
+            <!-- ===============================
+             OVERSTOCK KPI ROW (NEW)
+            =============================== -->
+            <div class="grid kpi-grid">
+        
+                <div class="card kpi-card">
+                    <p>Total Brands</p>
+                    <h2 id="totalBrands">0</h2>
+                </div>
+        
+                <div class="card kpi-card">
+                    <p>Total Stock Value</p>
+                    <h2 id="totalStockValue">₹0</h2>
+                </div>
+        
+                <div class="card kpi-card warning">
+                    <p>Overstocked Brands</p>
+                    <h2 id="overstockedBrands">0</h2>
+                    <small>Based on movement rules</small>
+                </div>
+        
+                <div class="card kpi-card danger">
+                    <p>Overstocked Value</p>
+                    <h2 id="overstockedValue">₹0</h2>
+                    <small>Excess stock value</small>
+                </div>
+        
+            </div>
+
+        <!-- ===============================
+         ADVANCED KPI ROW (NEW)
+        ================================ -->
+        <div class="grid kpi-grid">
+        
+            <div class="card kpi-card">
+                <p>Inventory Turnover</p>
+                <h2 id="kpiTurnover">–</h2>
+            </div>
+        
+            <div class="card kpi-card warning">
+                <p>Lost Sales %</p>
+                <h2 id="kpiLostSales">–</h2>
+            </div>
+        
+            <div class="card kpi-card">
+                <p>Days Cover</p>
+                <h2 id="kpiDaysCover">–</h2>
+            </div>
+        
+            <div class="card kpi-card">
+                <p>Forecast (30 Days)</p>
+                <h2 id="kpiF30">–</h2>
+            </div>
+        
+            <div class="card kpi-card">
+                <p>Forecast (60 Days)</p>
+                <h2 id="kpiF60">–</h2>
+            </div>
+        
+        </div>
 
             <!-- KPI ROW -->
             <div class="grid kpi-grid">
@@ -54,9 +145,9 @@
                     <h2 id="profit">₹0</h2>
                 </div>
 
-                <div class="card">
+                <div class="card fast-moving">
                     <h3>Top 10 Fast-Moving Items</h3>
-                    <canvas id="fastMovingChart"></canvas>
+                    <canvas id="groceryFastMovingChart"></canvas>
                 </div>
             </div>
 
@@ -67,11 +158,122 @@
                     <canvas id="profitChart"></canvas>
                 </div>
 
-                <div class="card">
+                <div class="card category-chart">
                     <h3>Movement Breakdown</h3>
                     <canvas id="categoryChart"></canvas>
                 </div>
             </div>
+
+            <!-- ===============================
+               DAILY SALES TRENDS (MULTI-PERIOD)
+            ================================ -->
+            <div class="card sales-trend-card">
+            
+                <div class="sales-trend-header">
+                    <div>
+                        <h3>Daily Sales Trends</h3>
+                        <p class="muted">Track sales patterns over time across periods</p>
+                    </div>
+            
+                    <div class="trend-controls">
+                        <button class="trend-btn active" onclick="setPeriodMode(3)">Last 3 Periods</button>
+                        <button class="trend-btn" onclick="setPeriodMode(12)">Last 12 Periods</button>
+                        <button class="trend-btn" onclick="setPeriodMode(1)">Single Period</button>
+                    </div>
+                </div>
+            
+                <canvas id="salesTrendChart" height="260"></canvas>
+            
+                <!-- PERIOD LEGEND -->
+                <div class="sales-periods">
+                    <div class="period-chip blue">
+                        <span class="dot"></span>
+                        <div>
+                            <strong id="p1-name">Sep–Oct 2025</strong>
+                            <small id="p1-range">20-Sep → 17-Oct</small>
+                        </div>
+                    </div>
+            
+                    <div class="period-chip red">
+                        <span class="dot"></span>
+                        <div>
+                            <strong id="p2-name">Oct–Nov 2025</strong>
+                            <small id="p2-range">29-Oct → 14-Nov</small>
+                        </div>
+                    </div>
+            
+                    <div class="period-chip green">
+                        <span class="dot"></span>
+                        <div>
+                            <strong id="p3-name">Nov–Dec 2025</strong>
+                            <small id="p3-range">15-Nov → 07-Dec</small>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- KPIs -->
+                <div class="sales-summary">
+                    <div class="summary-card">
+                        <h2 id="totalSales">16,307.01</h2>
+                        <p>Total Sales</p>
+                    </div>
+                    <div class="summary-card">
+                        <h2 id="periodCount">3</h2>
+                        <p>Sales Periods Compared</p>
+                    </div>
+                </div>
+            
+            </div>
+        <!-- ===============================
+         ACTUAL vs FORECAST CHART (NEW)
+        ================================ -->
+        <div class="card">
+            <h3>📈 Actual vs Forecast</h3>
+            <canvas id="actualForecastChart" height="280"></canvas>
+        </div>
+        
+        <!-- ===============================
+         FORECAST & RISK TABLE (NEW)
+        ================================ -->
+        <div class="card">
+            <h3>📋 Forecast & Risk Analysis</h3>
+        
+            <div class="purchase-table-wrapper">
+                <table id="forecastTable">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Item</th>
+                            <th>Avg Daily Sales</th>
+                            <th>Forecast 30d</th>
+                            <th>Forecast 60d</th>
+                            <th>Reorder Point</th>
+                            <th>Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <!-- ===============================
+                 🔍 ITEM SEASONAL TREND
+                =============================== -->
+        <div class="card" id="itemFilterCard">
+        
+            <h3>🔍 Item Seasonal Demand Trend</h3>
+        
+            <div style="display:flex; gap:15px; flex-wrap:wrap; align-items:center;">
+                <select id="itemSelect">
+                    <option value="">Select Item</option>
+                </select>
+        
+                <button onclick="loadItemTrend()">View Trend</button>
+            </div>
+        
+            <canvas id="itemTrendChart" style="margin-top:20px; height:300px;"></canvas>
+        </div>
 
             <!-- FORECAST -->
             <div class="card">
@@ -79,16 +281,42 @@
                 <canvas id="forecastChart"></canvas>
             </div>
 
+            <!-- DEMAND SHEET -->
+            <div class="card demand-sheet">
+                <h3 style="text-align:center;margin-bottom:8px;">
+                    DEMAND FOR THE MONTH (PREDICTED – 30 DAYS)
+                </h3>
+
+                <div class="purchase-table-wrapper">
+                    <table id="demandPredictionTable">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">S.No</th>
+                                <th rowspan="2">Item Description</th>
+                                <th colspan="2">Qty Ordered</th>
+                                <th colspan="2">Qty Supplied</th>
+                            </tr>
+                            <tr>
+                                <th>Case</th>
+                                <th>Unit</th>
+                                <th>Case</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
             <!-- PURCHASE TABLE -->
             <div class="card">
                 <h3>📥 Purchase Recommendation</h3>
 
                 <div class="purchase-table-wrapper">
-                    <table id="purchaseTable">
+                    <table id="groceryPurchaseTable">
                         <thead>
                             <tr>
-                                <!-- ⚠️ DO NOT ADD CATEGORY HERE
-                                 JS will inject Category column ONLY for Grocery -->
+                                <th>S.No</th>
                                 <th>Item</th>
                                 <th>Movement</th>
                                 <th>Daily Forecast</th>
@@ -119,23 +347,58 @@
             <div class="card actions">
                 <h3>📌 System Recommendations</h3>
                 <ul>
-                    <li id="immediate"></li>
-                    <li id="promote"></li>
-                    <li id="reduce"></li>
-                    <li id="forecast"></li>
+                    <li id="grocery-immediate"></li>
+                    <li id="grocery-promote"></li>
+                    <li id="grocery-reduce"></li>
+                    <li id="grocery-forecast"></li>
                 </ul>
             </div>
-
         </div>
 
         <!-- ===============================
-         LIQUOR TAB
-    =============================== -->
-        <div id="liquorTab" class="tab-content">
+         🍷 LIQUOR VIEW
+        =============================== -->
+        <div id="liquorView" style="display:none;">
+
+            <div class="grid kpi-grid">
+                <div class="card kpi-card">
+                    <p>Total Quantity Sold</p>
+                    <h2 id="liq-totalQty">–</h2>
+                    <p>Total Profit</p>
+                    <h2 id="liq-profit">–</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Top Selling Brands</h3>
+                    <canvas id="liquorFastMovingChart"></canvas>
+                </div>
+            </div>
+
             <div class="card">
-                <p style="opacity:0.7">
-                    Upload a liquor file to view analytics here 🍷
-                </p>
+                <h3>🍷 Liquor Stock Risk & Purchase Plan</h3>
+
+                <div class="purchase-table-wrapper">
+                    <table id="liquorPurchaseTable">
+                        <thead>
+                            <tr>
+                                <th>Brand</th>
+                                <th>Daily Sale</th>
+                                <th>Current Stock</th>
+                                <th>Days Cover</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card actions">
+                <h3>📌 Recommendations</h3>
+                <ul>
+                    <li id="liquor-immediate"></li>
+                    <li id="liquor-forecast"></li>
+                </ul>
             </div>
         </div>
 

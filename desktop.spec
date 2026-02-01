@@ -5,7 +5,7 @@ a = Analysis(
     ['desktop.py'],
     pathex=[],
     binaries=[],
-    datas=[('templates', 'templates'), ('static', 'static')],
+    datas=[('templates', 'templates'), ('static', 'static'), ('models/item_seasonality.pkl', 'models')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
